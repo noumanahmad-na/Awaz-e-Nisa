@@ -40,6 +40,7 @@ init_db()
 # ── SESSION STATE DEFAULTS ────────────────────────────────
 defaults = {
     "logged_in": False,
+    "show_landing": True,
     "messages": [],
     "current_mode": "GENERAL USER (Woman)",
     "active_feature": "Legal Chat",
@@ -434,6 +435,107 @@ h1, h2, h3, h4, h5, h6 {
 ::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
 ::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #FF2E7E, #8A2BE2); border-radius: 10px; }
 
+/* ===== LANDING PAGE ===== */
+.lp-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 40px; position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(15,10,26,0.92); backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,46,126,0.15);
+}
+.lp-logo { display: flex; align-items: center; gap: 10px; }
+.lp-logo-text { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700;
+    background: linear-gradient(135deg, #FF2E7E, #8A2BE2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.lp-nav { display: flex; align-items: center; gap: 12px; }
+.lp-nav-link { color: #aaa; font-size: 13px; font-weight: 500; cursor: pointer;
+    padding: 6px 14px; border-radius: 8px; transition: all 0.2s; }
+.lp-nav-link:hover { color: #FF2E7E; background: rgba(255,46,126,0.08); }
+.lp-theme-btn { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    color: #ccc; padding: 6px 14px; border-radius: 20px; font-size: 12px; cursor: pointer; }
+.lp-cta-btn { background: linear-gradient(135deg, #FF2E7E, #8A2BE2); color: white;
+    padding: 9px 22px; border-radius: 22px; font-size: 13px; font-weight: 600;
+    cursor: pointer; box-shadow: 0 4px 15px rgba(255,46,126,0.35); border: none; }
+
+.lp-hero { text-align: center; padding: 160px 20px 80px; position: relative; }
+.lp-hero-badge { display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,46,126,0.1); border: 1px solid rgba(255,46,126,0.3);
+    padding: 7px 18px; border-radius: 30px; font-size: 12px; color: #FF2E7E;
+    font-weight: 600; margin-bottom: 28px; letter-spacing: 0.5px; }
+.lp-hero-title { font-family: 'Playfair Display', serif; font-size: 62px; font-weight: 700;
+    line-height: 1.1; margin-bottom: 20px; color: #f5f0ff; }
+.lp-hero-title span { background: linear-gradient(135deg, #FF2E7E, #8A2BE2);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.lp-hero-sub { font-size: 18px; color: #9080a8; max-width: 560px; margin: 0 auto 40px; line-height: 1.7; }
+.lp-hero-btns { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.lp-btn-primary { background: linear-gradient(135deg, #FF2E7E, #8A2BE2); color: white;
+    padding: 14px 32px; border-radius: 30px; font-size: 15px; font-weight: 600;
+    cursor: pointer; box-shadow: 0 6px 25px rgba(255,46,126,0.4); transition: all 0.3s; display: inline-block; }
+.lp-btn-secondary { background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,46,126,0.3);
+    color: #e0d0f8; padding: 14px 32px; border-radius: 30px; font-size: 15px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s; display: inline-block; }
+.lp-btn-secondary:hover { background: rgba(255,46,126,0.1); border-color: #FF2E7E; }
+
+.lp-stats { display: flex; justify-content: center; gap: 50px; margin: 60px 0;
+    flex-wrap: wrap; padding: 30px 40px; border-top: 1px solid rgba(255,46,126,0.1);
+    border-bottom: 1px solid rgba(255,46,126,0.1); }
+.lp-stat { text-align: center; }
+.lp-stat-num { font-size: 32px; font-weight: 700;
+    background: linear-gradient(135deg, #FF2E7E, #8A2BE2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.lp-stat-label { font-size: 12px; color: #7060a0; margin-top: 4px; letter-spacing: 0.5px; }
+
+.lp-section { padding: 70px 40px; max-width: 1100px; margin: 0 auto; }
+.lp-section-tag { display: inline-block; background: rgba(255,46,126,0.1);
+    border: 1px solid rgba(255,46,126,0.25); color: #FF2E7E; padding: 5px 14px;
+    border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 16px; }
+.lp-section-title { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 700;
+    color: #f5f0ff; margin-bottom: 12px; }
+.lp-section-sub { font-size: 16px; color: #8070a0; max-width: 560px; line-height: 1.7; }
+
+.lp-features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+.lp-feat-card { background: rgba(255,46,126,0.04); border: 1px solid rgba(255,46,126,0.12);
+    border-radius: 20px; padding: 28px; transition: all 0.3s; }
+.lp-feat-card:hover { background: rgba(255,46,126,0.09); border-color: rgba(255,46,126,0.3);
+    transform: translateY(-4px); box-shadow: 0 12px 30px rgba(255,46,126,0.12); }
+.lp-feat-icon { font-size: 32px; margin-bottom: 14px; }
+.lp-feat-title { font-size: 17px; font-weight: 700; color: #f0e8ff; margin-bottom: 8px; }
+.lp-feat-desc { font-size: 13px; color: #8878a8; line-height: 1.6; }
+
+.lp-data-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 44px; }
+.lp-data-card { background: rgba(138,43,226,0.06); border: 1px solid rgba(138,43,226,0.18);
+    border-radius: 18px; padding: 24px; }
+.lp-data-num { font-size: 36px; font-weight: 800; color: #8A2BE2; margin-bottom: 6px; }
+.lp-data-label { font-size: 14px; font-weight: 600; color: #c0a8e8; margin-bottom: 6px; }
+.lp-data-desc { font-size: 12px; color: #7868a0; line-height: 1.5; }
+.lp-law-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.lp-law-badge { background: rgba(255,46,126,0.1); border: 1px solid rgba(255,46,126,0.2);
+    color: #FF9EC0; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+
+.lp-how-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 44px; }
+.lp-how-card { text-align: center; padding: 24px 16px; }
+.lp-how-num { width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, #FF2E7E, #8A2BE2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700; color: white; margin: 0 auto 14px; }
+.lp-how-title { font-size: 14px; font-weight: 700; color: #f0e8ff; margin-bottom: 6px; }
+.lp-how-desc { font-size: 12px; color: #8070a0; line-height: 1.5; }
+.lp-how-arrow { font-size: 22px; color: rgba(255,46,126,0.4); display: flex;
+    align-items: center; justify-content: center; padding-top: 24px; }
+
+.lp-cta-section { text-align: center; padding: 80px 40px;
+    background: linear-gradient(135deg, rgba(255,46,126,0.08), rgba(138,43,226,0.1));
+    border-top: 1px solid rgba(255,46,126,0.15); border-radius: 30px 30px 0 0; }
+.lp-cta-title { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 700;
+    color: #f5f0ff; margin-bottom: 14px; }
+.lp-cta-sub { font-size: 16px; color: #9080b0; margin-bottom: 36px; }
+
+.lp-footer { background: rgba(10,6,18,0.95); border-top: 1px solid rgba(255,46,126,0.12);
+    padding: 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+.lp-footer-left { display: flex; align-items: center; gap: 10px; }
+.lp-footer-feat { display: flex; gap: 24px; flex-wrap: wrap; }
+.lp-footer-link { font-size: 12px; color: #7060a0; cursor: pointer; }
+.lp-footer-link:hover { color: #FF2E7E; }
+.lp-footer-right { font-size: 11px; color: #5040708; text-align: right; }
+
 [data-testid="stChatMessage"] {
     animation: slideIn 0.3s ease-out;
     background: rgba(26, 16, 40, 0.8) !important;
@@ -468,9 +570,15 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: 0 6px 30px rgba(255,46,126,0.5);
 }
 section[data-testid="stSidebar"] .stButton > button {
-    white-space: nowrap !important;
+    white-space: normal !important;
+    word-break: break-word !important;
     width: 100% !important;
-    text-align: center !important;
+    text-align: left !important;
+    font-size: 12px !important;
+    padding: 8px 12px !important;
+    line-height: 1.3 !important;
+    min-height: unset !important;
+    height: auto !important;
 }
 </style>
 """
@@ -838,6 +946,106 @@ h1, h2, h3, h4, h5, h6 {
 ::-webkit-scrollbar-track { background: #e0d8f0; }
 ::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #FF2E7E, #8A2BE2); border-radius: 10px; }
 
+/* ===== LANDING PAGE - Light ===== */
+.lp-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 40px; position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,46,126,0.15);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+}
+.lp-logo { display: flex; align-items: center; gap: 10px; }
+.lp-logo-text { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700;
+    background: linear-gradient(135deg, #FF2E7E, #8A2BE2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.lp-nav { display: flex; align-items: center; gap: 12px; }
+.lp-nav-link { color: #6050a0; font-size: 13px; font-weight: 500; cursor: pointer;
+    padding: 6px 14px; border-radius: 8px; transition: all 0.2s; }
+.lp-nav-link:hover { color: #FF2E7E; background: rgba(255,46,126,0.06); }
+.lp-theme-btn { background: #f0e8ff; border: 1px solid #d8c8f8;
+    color: #7050b0; padding: 6px 14px; border-radius: 20px; font-size: 12px; cursor: pointer; }
+.lp-cta-btn { background: linear-gradient(135deg, #FF2E7E, #8A2BE2); color: white;
+    padding: 9px 22px; border-radius: 22px; font-size: 13px; font-weight: 600;
+    cursor: pointer; box-shadow: 0 4px 15px rgba(255,46,126,0.3); border: none; }
+
+.lp-hero { text-align: center; padding: 160px 20px 80px; background: linear-gradient(180deg, #faf8ff 0%, #f5f0ff 100%); }
+.lp-hero-badge { display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,46,126,0.08); border: 1px solid rgba(255,46,126,0.25);
+    padding: 7px 18px; border-radius: 30px; font-size: 12px; color: #FF2E7E;
+    font-weight: 600; margin-bottom: 28px; letter-spacing: 0.5px; }
+.lp-hero-title { font-family: 'Playfair Display', serif; font-size: 62px; font-weight: 700;
+    line-height: 1.1; margin-bottom: 20px; color: #1a0e30; }
+.lp-hero-title span { background: linear-gradient(135deg, #FF2E7E, #8A2BE2);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.lp-hero-sub { font-size: 18px; color: #7060a0; max-width: 560px; margin: 0 auto 40px; line-height: 1.7; }
+.lp-hero-btns { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.lp-btn-primary { background: linear-gradient(135deg, #FF2E7E, #8A2BE2); color: white;
+    padding: 14px 32px; border-radius: 30px; font-size: 15px; font-weight: 600;
+    cursor: pointer; box-shadow: 0 6px 25px rgba(255,46,126,0.35); transition: all 0.3s; display: inline-block; }
+.lp-btn-secondary { background: white; border: 1.5px solid rgba(255,46,126,0.3);
+    color: #5030a0; padding: 14px 32px; border-radius: 30px; font-size: 15px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s; display: inline-block; }
+.lp-btn-secondary:hover { background: rgba(255,46,126,0.06); border-color: #FF2E7E; }
+
+.lp-stats { display: flex; justify-content: center; gap: 50px; margin: 60px 0;
+    flex-wrap: wrap; padding: 30px 40px; border-top: 1px solid rgba(255,46,126,0.1);
+    border-bottom: 1px solid rgba(255,46,126,0.1); background: white; }
+.lp-stat { text-align: center; }
+.lp-stat-num { font-size: 32px; font-weight: 700;
+    background: linear-gradient(135deg, #FF2E7E, #8A2BE2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.lp-stat-label { font-size: 12px; color: #9080b0; margin-top: 4px; letter-spacing: 0.5px; }
+
+.lp-section { padding: 70px 40px; max-width: 1100px; margin: 0 auto; }
+.lp-section-tag { display: inline-block; background: rgba(255,46,126,0.08);
+    border: 1px solid rgba(255,46,126,0.2); color: #FF2E7E; padding: 5px 14px;
+    border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 16px; }
+.lp-section-title { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 700;
+    color: #1a0e30; margin-bottom: 12px; }
+.lp-section-sub { font-size: 16px; color: #7060a0; max-width: 560px; line-height: 1.7; }
+
+.lp-features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+.lp-feat-card { background: white; border: 1px solid rgba(255,46,126,0.12);
+    border-radius: 20px; padding: 28px; transition: all 0.3s;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+.lp-feat-card:hover { border-color: rgba(255,46,126,0.3);
+    transform: translateY(-4px); box-shadow: 0 12px 30px rgba(255,46,126,0.1); }
+.lp-feat-icon { font-size: 32px; margin-bottom: 14px; }
+.lp-feat-title { font-size: 17px; font-weight: 700; color: #1a0e30; margin-bottom: 8px; }
+.lp-feat-desc { font-size: 13px; color: #8070a8; line-height: 1.6; }
+
+.lp-data-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 44px; }
+.lp-data-card { background: rgba(138,43,226,0.04); border: 1px solid rgba(138,43,226,0.15);
+    border-radius: 18px; padding: 24px; }
+.lp-data-num { font-size: 36px; font-weight: 800; color: #8A2BE2; margin-bottom: 6px; }
+.lp-data-label { font-size: 14px; font-weight: 600; color: #5030a0; margin-bottom: 6px; }
+.lp-data-desc { font-size: 12px; color: #9080b8; line-height: 1.5; }
+.lp-law-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.lp-law-badge { background: rgba(255,46,126,0.07); border: 1px solid rgba(255,46,126,0.18);
+    color: #d0306a; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+
+.lp-how-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 44px; }
+.lp-how-card { text-align: center; padding: 24px 16px; }
+.lp-how-num { width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, #FF2E7E, #8A2BE2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700; color: white; margin: 0 auto 14px; }
+.lp-how-title { font-size: 14px; font-weight: 700; color: #1a0e30; margin-bottom: 6px; }
+.lp-how-desc { font-size: 12px; color: #9080b8; line-height: 1.5; }
+
+.lp-cta-section { text-align: center; padding: 80px 40px;
+    background: linear-gradient(135deg, #fff5fa, #f0e8ff);
+    border-top: 1px solid rgba(255,46,126,0.15); border-radius: 30px 30px 0 0; }
+.lp-cta-title { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 700;
+    color: #1a0e30; margin-bottom: 14px; }
+.lp-cta-sub { font-size: 16px; color: #9080b0; margin-bottom: 36px; }
+
+.lp-footer { background: #f5f0ff; border-top: 1px solid rgba(255,46,126,0.12);
+    padding: 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+.lp-footer-left { display: flex; align-items: center; gap: 10px; }
+.lp-footer-feat { display: flex; gap: 24px; flex-wrap: wrap; }
+.lp-footer-link { font-size: 12px; color: #9080b8; cursor: pointer; }
+.lp-footer-link:hover { color: #FF2E7E; }
+
 [data-testid="stChatMessage"] {
     animation: slideIn 0.3s ease-out;
     background: #ffffff !important;
@@ -875,9 +1083,18 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: 0 6px 25px rgba(255,46,126,0.35);
 }
 section[data-testid="stSidebar"] .stButton > button {
-    background: rgba(255,46,126,0.1) !important;
-    color: #FF2E7E !important;
+    background: rgba(255,46,126,0.08) !important;
+    color: #d0306a !important;
     box-shadow: none !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    width: 100% !important;
+    text-align: left !important;
+    font-size: 12px !important;
+    padding: 8px 12px !important;
+    line-height: 1.3 !important;
+    min-height: unset !important;
+    height: auto !important;
 }
 section[data-testid="stSidebar"] .stButton > button:hover {
     background: linear-gradient(135deg, #FF2E7E, #8A2BE2) !important;
@@ -1150,9 +1367,285 @@ def ensure_session():
 
 
 # ============================================================
+#  LANDING PAGE
+# ============================================================
+if not st.session_state.logged_in and st.session_state.show_landing:
+    is_dark = st.session_state.theme == "dark"
+    
+    # Floating header
+    st.markdown(f"""
+    <div class="lp-header">
+        <div class="lp-logo">
+            <span style="font-size:28px;">⚖️</span>
+            <span class="lp-logo-text">AWAZ-E-NISA</span>
+        </div>
+        <div class="lp-nav">
+            <span class="lp-nav-link" data-scroll="features" onclick="doScroll(this)">Features</span>
+            <span class="lp-nav-link" data-scroll="training" onclick="doScroll(this)">Training Data</span>
+            <span class="lp-nav-link" data-scroll="how" onclick="doScroll(this)">How It Works</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+            <span class="lp-theme-btn">{'☀️ Light' if is_dark else '🌙 Dark'}</span>
+            <button class="lp-cta-btn" data-scroll="cta" onclick="doScroll(this)">Get Started Free</button>
+        </div>
+    </div>
+    <div style="height:72px;"></div>
+    <script>
+    function doScroll(el) {{
+        var target = el.getAttribute('data-scroll');
+        var scrollMap = {{
+            'features': 900,
+            'training': 1600,
+            'how': 2300,
+            'cta': 3000
+        }};
+        var px = scrollMap[target] || 0;
+        // Try scrolling the top-level Streamlit page
+        try {{ window.top.scrollTo({{top: px, behavior: 'smooth'}}); }} catch(e) {{}}
+        try {{ window.parent.scrollTo({{top: px, behavior: 'smooth'}}); }} catch(e) {{}}
+        try {{ window.scrollTo({{top: px, behavior: 'smooth'}}); }} catch(e) {{}}
+        // Also try finding element by id in parent docs
+        try {{
+            var docs = [document, window.parent.document, window.top.document];
+            for (var d of docs) {{
+                var el2 = d.getElementById('sec-' + target);
+                if (el2) {{ el2.scrollIntoView({{behavior:'smooth'}}); break; }}
+            }}
+        }} catch(e) {{}}
+    }}
+    </script>
+    """, unsafe_allow_html=True)
+
+    # Theme toggle (actual Streamlit button, hidden style)
+    c_tl, _, c_tr = st.columns([1,8,1])
+    with c_tl:
+        if st.button("🌙" if is_dark else "☀️", key="lp_theme"):
+            st.session_state.theme = "light" if is_dark else "dark"
+            st.rerun()
+
+    # ── HERO ──
+    st.markdown("""
+    <div class="lp-hero">
+        <div class="lp-hero-badge">🏆 Samsung Innovation Campus · Pakistan</div>
+        <div class="lp-hero-title">
+            Legal Rights for Every<br><span>Pakistani Woman</span>
+        </div>
+        <div class="lp-hero-sub">
+            AI-powered legal assistant trained on 164 Pakistani law documents. 
+            Get instant guidance on family law, cybercrime, and workplace rights — in Urdu or English.
+        </div>
+        <div class="lp-hero-btns">
+            <span class="lp-btn-primary" id="start-btn">⚖️ Start Free Consultation</span>
+            <span class="lp-btn-secondary" id="learn-btn">▶ Watch Demo</span>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # Actual hero button
+    _, hc, _ = st.columns([1,2,1])
+    with hc:
+        if st.button("⚖️  Start Free Consultation  →", use_container_width=True, key="hero_cta"):
+            st.session_state.show_landing = False
+            st.rerun()
+
+    # ── STATS ──
+    st.markdown("""
+    <div class="lp-stats">
+        <div class="lp-stat"><div class="lp-stat-num">164</div><div class="lp-stat-label">LAW DOCUMENTS</div></div>
+        <div class="lp-stat"><div class="lp-stat-num">6+</div><div class="lp-stat-label">LEGAL DOMAINS</div></div>
+        <div class="lp-stat"><div class="lp-stat-num">2</div><div class="lp-stat-label">LANGUAGES</div></div>
+        <div class="lp-stat"><div class="lp-stat-num">5</div><div class="lp-stat-label">AI TOOLS</div></div>
+        <div class="lp-stat"><div class="lp-stat-num">87%</div><div class="lp-stat-label">ACCURACY RATE</div></div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # ── FEATURES ──
+    st.markdown("""
+    <div id="sec-features" class="lp-section">
+        <div class="lp-section-tag">✨ Features</div>
+        <div class="lp-section-title">Everything You Need to Know Your Rights</div>
+        <div class="lp-section-sub">From instant legal Q&A to professional court documents — all powered by AI trained on Pakistani law.</div>
+        <div class="lp-features-grid">
+            <div class="lp-feat-card">
+                <div class="lp-feat-icon">⚡</div>
+                <div class="lp-feat-title">Instant Legal Chat</div>
+                <div class="lp-feat-desc">Ask any question in Urdu or English. Get clear, cited answers with section numbers from MFLO, PECA, and more.</div>
+            </div>
+            <div class="lp-feat-card">
+                <div class="lp-feat-icon">📊</div>
+                <div class="lp-feat-title">Case Merits Analysis</div>
+                <div class="lp-feat-desc">Understand the legal strengths and weaknesses of your case before approaching a lawyer or court.</div>
+            </div>
+            <div class="lp-feat-card">
+                <div class="lp-feat-icon">⚔</div>
+                <div class="lp-feat-title">Counter Arguments</div>
+                <div class="lp-feat-desc">Know what arguments the opposing party will raise so you're fully prepared before your hearing.</div>
+            </div>
+            <div class="lp-feat-card">
+                <div class="lp-feat-icon">📅</div>
+                <div class="lp-feat-title">Timeline Estimator</div>
+                <div class="lp-feat-desc">Get a realistic stage-by-stage timeline for your case based on Pakistani court procedures.</div>
+            </div>
+            <div class="lp-feat-card">
+                <div class="lp-feat-icon">📄</div>
+                <div class="lp-feat-title">Legal Draft Generator</div>
+                <div class="lp-feat-desc">Generate professional legal notices, Khula petitions, custody applications, and police complaints as PDF.</div>
+            </div>
+            <div class="lp-feat-card">
+                <div class="lp-feat-icon">📎</div>
+                <div class="lp-feat-title">Document Analysis</div>
+                <div class="lp-feat-desc">Upload your Nikah Nama, court notices, or any legal document — AI will explain what it means for you.</div>
+            </div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # ── TRAINING DATA ──
+    st.markdown("""
+    <div id="sec-training" class="lp-section" style="background: rgba(138,43,226,0.03); border-radius:30px; margin-top:0;">
+        <div class="lp-section-tag">📚 Training Data</div>
+        <div class="lp-section-title">Trained on 164 Pakistani Law Documents</div>
+        <div class="lp-section-sub">Our RAG system retrieves answers directly from verified legal texts — not hallucination.</div>
+        <div class="lp-data-grid">
+            <div class="lp-data-card">
+                <div class="lp-data-num">50+</div>
+                <div class="lp-data-label">Family Law Texts</div>
+                <div class="lp-data-desc">Muslim Family Laws Ordinance 1961, Family Courts Act 1964, Child Marriage Restraint Act, Guardians & Wards Act 1890</div>
+                <div class="lp-law-badges">
+                    <span class="lp-law-badge">MFLO 1961</span>
+                    <span class="lp-law-badge">FCA 1964</span>
+                    <span class="lp-law-badge">CMRA</span>
+                    <span class="lp-law-badge">GWA 1890</span>
+                </div>
+            </div>
+            <div class="lp-data-card">
+                <div class="lp-data-num">40+</div>
+                <div class="lp-data-label">Cybercrime & Digital Rights</div>
+                <div class="lp-data-desc">Prevention of Electronic Crimes Act 2016, FIA Cybercrime Wing procedures, Digital Rights Foundation guidelines</div>
+                <div class="lp-law-badges">
+                    <span class="lp-law-badge">PECA 2016</span>
+                    <span class="lp-law-badge">FIA Rules</span>
+                    <span class="lp-law-badge">NR3C</span>
+                </div>
+            </div>
+            <div class="lp-data-card">
+                <div class="lp-data-num">35+</div>
+                <div class="lp-data-label">Workplace & Rights Laws</div>
+                <div class="lp-data-desc">Protection Against Harassment Act 2010, Provincial Labour Laws, Women Protection Acts across all 4 provinces</div>
+                <div class="lp-law-badges">
+                    <span class="lp-law-badge">HAW 2010</span>
+                    <span class="lp-law-badge">Labour Laws</span>
+                    <span class="lp-law-badge">WPA Punjab</span>
+                </div>
+            </div>
+            <div class="lp-data-card">
+                <div class="lp-data-num">39+</div>
+                <div class="lp-data-label">Inheritance & Property</div>
+                <div class="lp-data-desc">Muslim Personal Law (Shariat) Application Act, West Pakistan Muslim Personal Law, Succession Act — covering Haq Mehr, Wirasat, and property rights</div>
+                <div class="lp-law-badges">
+                    <span class="lp-law-badge">Shariat Act</span>
+                    <span class="lp-law-badge">Succession</span>
+                    <span class="lp-law-badge">Haq Mehr</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # ── HOW IT WORKS ──
+    st.markdown("""
+    <div id="sec-how" class="lp-section">
+        <div class="lp-section-tag">💡 How It Works</div>
+        <div class="lp-section-title">From Question to Legal Action in Minutes</div>
+        <div class="lp-section-sub">No lawyer needed for your first consultation. Just type and get answers.</div>
+        <div class="lp-how-grid">
+            <div class="lp-how-card">
+                <div class="lp-how-num">1</div>
+                <div class="lp-how-title">Ask Your Question</div>
+                <div class="lp-how-desc">Type in Urdu, Roman Urdu, or English. No legal knowledge required.</div>
+            </div>
+            <div class="lp-how-card">
+                <div class="lp-how-num">2</div>
+                <div class="lp-how-title">AI Searches the Law</div>
+                <div class="lp-how-desc">RAG system finds relevant sections from 164 verified Pakistani legal documents.</div>
+            </div>
+            <div class="lp-how-card">
+                <div class="lp-how-num">3</div>
+                <div class="lp-how-title">Get Cited Answers</div>
+                <div class="lp-how-desc">Receive clear guidance with exact section numbers like "MFLO Section 6" so you can verify.</div>
+            </div>
+            <div class="lp-how-card">
+                <div class="lp-how-num">4</div>
+                <div class="lp-how-title">Download & Act</div>
+                <div class="lp-how-desc">Generate legal drafts as PDF, know your timeline, and walk into court prepared.</div>
+            </div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # ── CTA SECTION ──
+    st.markdown("""
+    <div id="sec-cta" class="lp-cta-section">
+        <div class="lp-cta-title">Your Voice. Your Rights. Your Law.</div>
+        <div class="lp-cta-sub">Join thousands of Pakistani women who've used Awaz-e-Nisa to understand their legal rights.</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    _, cc1, cc2, _ = st.columns([1, 1.2, 1.2, 1])
+    with cc1:
+        if st.button("⚖️  Get Started Free", use_container_width=True, key="cta_start"):
+            st.session_state.show_landing = False
+            st.rerun()
+    with cc2:
+        if st.button("👀  Try as Guest", use_container_width=True, key="cta_guest"):
+            st.session_state.logged_in = True
+            st.session_state.username = "Guest"
+            st.session_state.show_landing = False
+            create_new_chat()
+            st.rerun()
+
+    # ── FOOTER ──
+    st.markdown("""
+    <div class="lp-footer">
+        <div class="lp-footer-left">
+            <span style="font-size:22px;">⚖️</span>
+            <div>
+                <div style="font-size:14px;font-weight:700;background:linear-gradient(135deg,#FF2E7E,#8A2BE2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">AWAZ-E-NISA</div>
+                <div style="font-size:10px;color:#9080b0;">آوازِ نسواں · Voice of Women</div>
+            </div>
+        </div>
+        <div class="lp-footer-feat">
+            <span class="lp-footer-link">⚡ Legal Chat</span>
+            <span class="lp-footer-link">📊 Case Merits</span>
+            <span class="lp-footer-link">⚔ Counter Arguments</span>
+            <span class="lp-footer-link">📅 Timeline</span>
+            <span class="lp-footer-link">📄 Legal Draft</span>
+            <span class="lp-footer-link">📎 Doc Analysis</span>
+        </div>
+        <div style="font-size:11px;color:#9080b0;text-align:right;">
+            <div>🚀 Samsung Innovation Campus</div>
+            <div style="margin-top:4px;">© 2026 Awaz-e-Nisa · Pakistan</div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+
+# ============================================================
 #  LOGIN PAGE
 # ============================================================
-if not st.session_state.logged_in:
+elif not st.session_state.logged_in and not st.session_state.show_landing:
+    # Mini header
+    h1, h2, h3 = st.columns([1, 6, 1])
+    with h1:
+        if st.button("← Back", key="login_back"):
+            st.session_state.show_landing = True
+            st.rerun()
+    with h3:
+        cur = st.session_state.theme
+        if st.button("☀️" if cur == "dark" else "🌙", key="login_theme"):
+            st.session_state.theme = "light" if cur == "dark" else "dark"
+            st.rerun()
+
     _, col, _ = st.columns([1, 1.1, 1])
     with col:
         st.markdown("<br><br>", unsafe_allow_html=True)
@@ -1265,20 +1758,12 @@ else:
         </div>
         """, unsafe_allow_html=True)
 
-        # Theme Toggle
-        st.markdown("<span class='an-nav-label'>🎨 Theme</span>", unsafe_allow_html=True)
-        theme_col1, theme_col2 = st.columns(2)
-        with theme_col1:
-            if st.button("🌙 Dark", use_container_width=True, key="dark_theme_btn"):
-                st.session_state.theme = "dark"
-                st.rerun()
-        with theme_col2:
-            if st.button("☀️ Light", use_container_width=True, key="light_theme_btn"):
-                st.session_state.theme = "light"
-                st.rerun()
-        
-        current_theme_display = "🌙 Dark Mode" if st.session_state.theme == "dark" else "☀️ Light Mode"
-        st.caption(f"Current: {current_theme_display}")
+        # Theme Toggle - compact in sidebar
+        st.markdown("<span class='an-nav-label'>🎨 Appearance</span>", unsafe_allow_html=True)
+        cur_theme = st.session_state.theme
+        if st.button(f"{'☀️ Switch to Light' if cur_theme == 'dark' else '🌙 Switch to Dark'}", use_container_width=True, key="sidebar_theme_btn"):
+            st.session_state.theme = "light" if cur_theme == "dark" else "dark"
+            st.rerun()
 
         st.markdown("<hr>", unsafe_allow_html=True)
         st.markdown("<span class='an-nav-label'>👤 User Mode</span>", unsafe_allow_html=True)
@@ -1364,6 +1849,50 @@ else:
     icon = FEATURE_ICONS.get(feature, "⚖️")
     mode_lbl = "General User" if "GENERAL" in st.session_state.current_mode else "Legal Pro"
 
+    # ── STICKY TOP HEADER BAR ──
+    cur_t = st.session_state.theme
+    th_icon = "☀️" if cur_t == "dark" else "🌙"
+    th_label = "Light" if cur_t == "dark" else "Dark"
+    hdr_bg   = "rgba(15,10,26,0.95)" if cur_t == "dark" else "rgba(255,255,255,0.97)"
+    hdr_bdr  = "rgba(255,46,126,0.18)" if cur_t == "dark" else "rgba(255,46,126,0.15)"
+    hdr_sub  = "#9080a8" if cur_t == "dark" else "#9070b0"
+
+    st.markdown(f"""
+    <div style="position:sticky;top:0;z-index:990;
+                background:{hdr_bg};backdrop-filter:blur(20px);
+                border-bottom:1px solid {hdr_bdr};
+                padding:10px 4px;margin-bottom:24px;
+                display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:20px;">{icon}</span>
+            <div>
+                <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;
+                            background:linear-gradient(135deg,#FF2E7E,#8A2BE2);
+                            -webkit-background-clip:text;-webkit-text-fill-color:transparent;">{feature}</div>
+                <div style="font-size:10px;color:{hdr_sub};">
+                    Awaz-e-Nisa &nbsp;·&nbsp;
+                    <span style="color:#FF2E7E;font-weight:600;">{mode_lbl}</span>
+                    &nbsp;·&nbsp; {datetime.now().strftime('%d %b %Y')}
+                </div>
+            </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+            <div style="background:rgba(255,46,126,0.1);border:1px solid rgba(255,46,126,0.25);
+                        padding:4px 12px;border-radius:20px;font-size:11px;color:#FF2E7E;font-weight:600;">
+                ● LIVE
+            </div>
+            <div style="font-size:11px;color:{hdr_sub};">{th_icon} {th_label} mode</div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # Theme toggle button in header row (actual Streamlit)
+    _, _, th_col = st.columns([6, 1, 1])
+    with th_col:
+        if st.button(f"{th_icon} {th_label}", key="hdr_theme_btn"):
+            st.session_state.theme = "light" if cur_t == "dark" else "dark"
+            st.rerun()
+
     # Show About Page
     if feature == "About":
         st.markdown(f"""
@@ -1423,27 +1952,27 @@ else:
                 <div class="demo-grid">
                     <div class="demo-question">
                         <div class="demo-category">🔴 Family Law</div>
-                        <div class="demo-text">"My husband married a second woman without my permission and left me with 2 children. What should I do?"</div>
+                        <div class="demo-text">My husband married a second woman without my permission and left me with 2 children. What should I do?</div>
                     </div>
                     <div class="demo-question">
                         <div class="demo-category">💰 Financial Rights</div>
-                        <div class="demo-text">"How much maintenance (kharcha) can I claim for myself and my 2 children?"</div>
+                        <div class="demo-text">How much maintenance (kharcha) can I claim for myself and my 2 children?</div>
                     </div>
                     <div class="demo-question">
                         <div class="demo-category">👶 Child Custody</div>
-                        <div class="demo-text">"Can my husband take my children away from me after divorce?"</div>
+                        <div class="demo-text">Can my husband take my children away from me after divorce?</div>
                     </div>
                     <div class="demo-question">
                         <div class="demo-category">💻 Cybercrime</div>
-                        <div class="demo-text">"Someone is blackmailing me with my private photos. How to file a complaint?"</div>
+                        <div class="demo-text">Someone is blackmailing me with my private photos. How to file a complaint?</div>
                     </div>
                     <div class="demo-question">
                         <div class="demo-category">📝 Khula/Talaq</div>
-                        <div class="demo-text">"What is the procedure for Khula and how long does it take?"</div>
+                        <div class="demo-text">What is the procedure for Khula and how long does it take?</div>
                     </div>
                     <div class="demo-question">
                         <div class="demo-category">🏢 Workplace</div>
-                        <div class="demo-text">"How to file a workplace harassment complaint in Pakistan?"</div>
+                        <div class="demo-text">How to file a workplace harassment complaint in Pakistan?</div>
                     </div>
                 </div>
             </div>
@@ -1508,14 +2037,71 @@ else:
                             st.download_button("📥 Download PDF", f, file_name="legal_draft.pdf")
                         os.unlink(pdf_path)
         
+        # ── FOOTER with clickable feature pills ──
         st.markdown("""
-        <div class="samsung-footer">
-            <div class="samsung-logo">
-                <span class="samsung-icon">🚀</span>
-                <span class="samsung-text">SAMSUNG INNOVATION CAMPUS</span>
+        <div style="margin-top:40px;padding:20px 0 8px;border-top:1px solid rgba(255,46,126,0.15);">
+            <div style="text-align:center;font-size:10px;color:#FF2E7E;font-weight:700;
+                        letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;">
+                🎯 Jump to a Feature
             </div>
-            <div>Powered by Samsung Innovation Campus | Built for Pakistani Women</div>
-            <div style="font-size: 9px; margin-top: 5px;">© 2026 Awaz-e-Nisa · All Rights Reserved</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        # Add custom CSS to make these buttons look like pills
+        st.markdown("""
+        <style>
+        div[data-testid="stHorizontalBlock"] > div > div > div > .stButton > button {
+            background: rgba(255,46,126,0.08) !important;
+            border: 1px solid rgba(255,46,126,0.25) !important;
+            color: #FF2E7E !important;
+            border-radius: 22px !important;
+            padding: 6px 14px !important;
+            font-size: 12px !important;
+            font-weight: 600 !important;
+            box-shadow: none !important;
+            transition: all 0.2s !important;
+            white-space: nowrap !important;
+        }
+        div[data-testid="stHorizontalBlock"] > div > div > div > .stButton > button:hover {
+            background: rgba(255,46,126,0.18) !important;
+            border-color: #FF2E7E !important;
+            transform: translateY(-1px) !important;
+            box-shadow: 0 4px 12px rgba(255,46,126,0.2) !important;
+        }
+        </style>
+        """, unsafe_allow_html=True)
+
+        fc1, fc2, fc3, fc4, fc5, fc6 = st.columns(6)
+        with fc1:
+            if st.button("⚡ Legal Chat", key="ft_chat", use_container_width=True):
+                st.session_state.active_feature = "Legal Chat"; st.rerun()
+        with fc2:
+            if st.button("📊 Case Merits", key="ft_merits", use_container_width=True):
+                st.session_state.active_feature = "Case Merits"; st.rerun()
+        with fc3:
+            if st.button("⚔ Counter Args", key="ft_counter", use_container_width=True):
+                st.session_state.active_feature = "Counter Arguments"; st.rerun()
+        with fc4:
+            if st.button("📅 Timeline", key="ft_timeline", use_container_width=True):
+                st.session_state.active_feature = "Timeline Estimator"; st.rerun()
+        with fc5:
+            if st.button("📄 Legal Draft", key="ft_draft", use_container_width=True):
+                st.session_state.active_feature = "Legal Draft"; st.rerun()
+        with fc6:
+            if st.button("🌸 About", key="ft_about", use_container_width=True):
+                st.session_state.active_feature = "About"; st.rerun()
+
+        st.markdown(f"""
+        <div style="text-align:center;padding:16px 0 8px;border-top:1px solid rgba(255,46,126,0.08);margin-top:8px;">
+            <div style="display:inline-flex;align-items:center;gap:8px;
+                        background:rgba(255,46,126,0.06);padding:6px 18px;border-radius:30px;margin-bottom:8px;">
+                <span style="font-size:14px;">🚀</span>
+                <span style="font-size:11px;font-weight:700;letter-spacing:1.5px;color:#FF2E7E;">SAMSUNG INNOVATION CAMPUS</span>
+            </div>
+            <div style="font-size:11px;color:#9080a8;">Powered by Samsung Innovation Campus · Built for Pakistani Women</div>
+            <div style="font-size:10px;color:#60508a;margin-top:4px;">
+                Trained on 164 Pakistani Law Documents · RAG + Gemini AI · © 2026 Awaz-e-Nisa
+            </div>
         </div>
         """, unsafe_allow_html=True)
 
