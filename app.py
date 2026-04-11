@@ -1432,7 +1432,7 @@ if not st.session_state.logged_in and st.session_state.show_landing:
         </div>
         <div class="lp-hero-sub">
             AI-powered legal assistant trained on 164 Pakistani law documents. 
-            Get instant guidance on family law, cybercrime, and workplace rights — in Urdu or English.
+            Get instant guidance on family law, cybercrime, and workplace rights in Urdu or English.
         </div>
         <div class="lp-hero-btns">
             <span class="lp-btn-primary" id="start-btn">⚖️ Start Free Consultation</span>
@@ -1712,7 +1712,7 @@ elif not st.session_state.logged_in and not st.session_state.show_landing:
                 <span class="samsung-text">SAMSUNG INNOVATION CAMPUS</span>
             </div>
             <div>Powered by Samsung Innovation Campus | Built for Pakistani Women</div>
-            <div style="font-size: 9px; margin-top: 5px;">© 2024 Awaz-e-Nisa · All Rights Reserved</div>
+            <div style="font-size: 9px; margin-top: 5px;">© 2026 Awaz-e-Nisa · All Rights Reserved</div>
         </div>
         """, unsafe_allow_html=True)
 
