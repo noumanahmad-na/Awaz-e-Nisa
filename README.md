@@ -60,3 +60,36 @@ Awaz-e-Nisa/
 
 - Python 3.9+
 - A Gemini API key
+
+### Installation
+
+```bash
+git clone https://github.com/noumanahmad-na/Awaz-e-Nisa.git
+cd Awaz-e-Nisa
+pip install -r requirements.txt
+```
+
+### Running the App
+
+```bash
+python app.py
+```
+
+## 🎓 Project Background
+
+Awaz-e-Nisa was built as the **capstone project for the Samsung Innovation Campus AI Training Program**, developed by a **team of 4 students at COMSATS University Islamabad**. The project reflects the program's emphasis on applying AI for real-world social impact — in this case, using multimodal and multilingual AI to improve access to legal awareness and support for women.
+
+## 👥 Team & Contributors
+
+Built by a 4-member team as part of the Samsung Innovation Campus AI Training Program at COMSATS University Islamabad.
+
+- **Nouman Ahmad** — [GitHub](https://github.com/noumanahmad-na)
+- **Muhammad Asif** — [GitHub](https://github.com/AsifMarwat)
+
+## 📜 License
+
+This project was developed for educational purposes as part of the Samsung Innovation Campus program.
+
+---
+
+<p align="center"><i>Giving every woman a voice to understand her rights.</i></p>
