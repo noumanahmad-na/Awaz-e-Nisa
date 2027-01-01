@@ -18,3 +18,4 @@ Thumbs.db
 # Agar aapne models ya bari PDF files local rakhi hain jo Git pe nahi bhejni
 vector_db/
 temp_pdf/
+db/
