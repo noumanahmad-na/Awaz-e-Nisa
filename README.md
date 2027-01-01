@@ -84,7 +84,6 @@ Awaz-e-Nisa was built as the **capstone project for the Samsung Innovation Campu
 Built by a 4-member team as part of the Samsung Innovation Campus AI Training Program at COMSATS University Islamabad.
 
 - **Nouman Ahmad** — [GitHub](https://github.com/noumanahmad-na)
-- **Muhammad Asif** — [GitHub](https://github.com/AsifMarwat)
 
 ## 📜 License
 
