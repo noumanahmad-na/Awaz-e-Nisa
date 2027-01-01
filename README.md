@@ -92,3 +92,4 @@ This project was developed for educational purposes as part of the Samsung Innov
 ---
 
 <p align="center"><i>Giving every woman a voice to understand her rights.</i></p>
+
