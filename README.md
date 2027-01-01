@@ -17,3 +17,24 @@
 ## 🧭 What is Awaz-e-Nisa?
 
 Awaz-e-Nisa is a **bilingual (English/Urdu)**, **multimodal Retrieval-Augmented Generation (RAG) legal assistant** designed to help women navigate legal information more easily. Instead of requiring users to read dense legal text, the system accepts **text, voice, and image (OCR) input** and responds conversationally in the user's preferred language — bridging the gap between complex legal documents and everyday understanding.
+
+### Key Features
+
+- 🗣️ **Voice Input** — Speak your legal question; powered by Whisper for speech-to-text transcription.
+- 🌐 **Bilingual Support** — Understands and responds in both English and Urdu.
+- 📄 **Document/Image Understanding (OCR)** — Extract and query information from scanned legal documents or images.
+- 🔎 **Retrieval-Augmented Generation (RAG)** — Answers are grounded in a curated legal knowledge base rather than hallucinated, using a vector database for context retrieval.
+- 💬 **Conversational Legal Assistant** — Powered by the Gemini API via LangChain for natural, context-aware responses.
+
+## 🏗️ Tech Stack
+
+| Component | Technology |
+|---|---|
+| LLM Orchestration | LangChain |
+| Language Model | Google Gemini API |
+| Vector Database | ChromaDB |
+| Speech-to-Text | OpenAI Whisper |
+| OCR | Image/Document text extraction |
+| Backend | Python |
+
+## 📁 Project Structure
