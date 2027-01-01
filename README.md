@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo.jpeg" alt="Awaz-e-Nisa Logo" width="160"/>
+<img src="logo.jpeg" alt="Awaz-e-Nisa logo" width="350">
 </p>
 
 <h1 align="center">Awaz-e-Nisa</h1>
