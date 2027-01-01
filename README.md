@@ -38,3 +38,25 @@ Awaz-e-Nisa is a **bilingual (English/Urdu)**, **multimodal Retrieval-Augmented 
 | Backend | Python |
 
 ## 📁 Project Structure
+
+```
+Awaz-e-Nisa/
+├── app.py                 # Main application entry point
+├── database.py            # Database connection and management
+├── legal_advisor.py       # Core RAG / legal reasoning logic
+├── check_db.py            # Database verification utility
+├── update_db.py           # Script to update/refresh the knowledge base
+├── test_accuracy.py       # Accuracy testing script
+├── data/                  # Legal source documents / knowledge base data
+├── db/                    # Vector database (ChromaDB) storage
+├── scripts/               # Helper scripts
+├── requirements.txt       # Python dependencies
+└── logo.jpeg              # Project logo
+```
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Python 3.9+
+- A Gemini API key
