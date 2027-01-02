@@ -1335,7 +1335,7 @@ def show_about_page():
 HOTLINES_HTML = """
 <div class="an-hotlines">
     <div class="an-hotlines-title">🆘 EMERGENCY HELPLINES</div>
-    <div class="an-hotline-row"><span class="an-hotline-label">🚨 FIA Cybercrime</span><span class="an-hotline-num">1991</span></div>
+    <div class="an-hotline-row"><span class="an-hotline-label">🚨 NCCIA Cybercrime</span><span class="an-hotline-num">1799</span></div>
     <div class="an-hotline-row"><span class="an-hotline-label">⚖️ Ministry of Human Rights</span><span class="an-hotline-num">1099</span></div>
     <div class="an-hotline-row"><span class="an-hotline-label">👮 Women Safety (Police)</span><span class="an-hotline-num">15</span></div>
     <div class="an-hotline-row"><span class="an-hotline-label">💻 Digital Rights Foundation</span><span class="an-hotline-num">0800-39393</span></div>
